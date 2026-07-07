@@ -8,7 +8,6 @@ import sys
 from pathlib import Path
 
 from dagster import (
-    AssetExecutionContext,
     Definitions,
     DynamicPartitionsDefinition,
     asset,
@@ -19,7 +18,7 @@ tenant_partitions = DynamicPartitionsDefinition(name="tenant")
 
 
 @asset(partitions_def=tenant_partitions, group_name="ingest")
-def stripe_raw(context: AssetExecutionContext) -> None:
+def stripe_raw(context) -> None:
     tenant_id = context.partition_key
     if tenant_id != DEMO_TENANT_ID:
         raise ValueError("Only the demo tenant is implemented for local pipeline runs.")
@@ -35,7 +34,7 @@ def stripe_raw(context: AssetExecutionContext) -> None:
     group_name="transform",
     deps=[stripe_raw],
 )
-def dbt_marts(context: AssetExecutionContext) -> None:
+def dbt_marts(context) -> None:
     tenant_id = context.partition_key
     if tenant_id != DEMO_TENANT_ID:
         raise ValueError("Only the demo tenant is implemented for local pipeline runs.")
@@ -60,7 +59,7 @@ def dbt_marts(context: AssetExecutionContext) -> None:
     group_name="ml",
     deps=[dbt_marts],
 )
-def churn_scores(context: AssetExecutionContext) -> None:
+def churn_scores(context) -> None:
     tenant_id = context.partition_key
     if tenant_id != DEMO_TENANT_ID:
         raise ValueError("Only the demo tenant is implemented for local pipeline runs.")
