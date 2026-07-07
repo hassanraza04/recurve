@@ -228,6 +228,18 @@ def _customer_plan(
     initial_tier = rng.choices(["starter", "growth", "scale"], weights=[62, 30, 8], k=1)[0]
     signup_index = months.index(signup_month)
     remaining = len(months) - signup_index - 1
+
+    current_upgrade = remaining >= 1 and customer_number % 31 == 0
+    current_downgrade = remaining >= 1 and customer_number % 37 == 0
+    current_churn = remaining >= 1 and customer_number % 47 == 0
+    current_reactivation = remaining >= 5 and customer_number % 53 == 0
+    early_churn = remaining >= 3 and customer_number % 9 == 0
+
+    if current_upgrade:
+        initial_tier = "growth"
+    if current_downgrade and initial_tier == "starter":
+        initial_tier = "growth"
+
     upgrade_month = (
         add_months(signup_month, rng.randint(4, 9))
         if remaining > 9 and customer_number % 5 == 0
@@ -246,6 +258,30 @@ def _customer_plan(
     reactivation_month = (
         add_months(churn_month, 3) if churn_month and customer_number % 14 == 0 else None
     )
+
+    if current_reactivation:
+        upgrade_month = None
+        downgrade_month = None
+        churn_month = add_months(AS_OF_MONTH, -3)
+        reactivation_month = AS_OF_MONTH
+    elif current_churn:
+        downgrade_month = None
+        churn_month = AS_OF_MONTH
+        reactivation_month = None
+    elif current_downgrade:
+        upgrade_month = None
+        downgrade_month = AS_OF_MONTH
+        churn_month = None
+        reactivation_month = None
+    elif current_upgrade:
+        upgrade_month = AS_OF_MONTH
+        downgrade_month = None
+        churn_month = None
+        reactivation_month = None
+    elif early_churn:
+        churn_offset = rng.randint(2, min(5, remaining))
+        churn_month = add_months(signup_month, churn_offset)
+        reactivation_month = None
 
     return CustomerPlan(
         tenant_id=tenant_id,
@@ -388,6 +424,9 @@ def _append_invoice_rows(
         for plan in PLAN_CATALOG
     }
     invoice_number = 0
+    customer_number = int(customer.customer_id.rsplit("_", maxsplit=1)[1])
+    recent_months = {AS_OF_MONTH, add_months(AS_OF_MONTH, -1)}
+    recent_risk_months = {*recent_months, add_months(AS_OF_MONTH, -2)}
     for period_index, period in enumerate(periods, start=1):
         if period["status"] != "active":
             continue
@@ -398,6 +437,10 @@ def _append_invoice_rows(
             amount = price_amounts[str(period["price_id"])] * customer.quantity
             failed = (invoice_number + len(customer.customer_id)) % 17 == 0
             if rng.random() < 0.025:
+                failed = True
+            if customer_number % 37 == 0 and month in recent_months:
+                failed = True
+            if customer_number % 31 == 0 and month in recent_risk_months:
                 failed = True
             invoice_id = f"in_{customer.customer_id}_{invoice_number:03d}"
             dataset["invoices"].append(

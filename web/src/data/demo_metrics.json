@@ -2,230 +2,244 @@
   "at_risk": {
     "accounts": [
       {
-        "company": "Craft 153",
-        "customer_id": "cus_demo_0153",
-        "last_invoice_status": "open",
-        "mrr": 998,
-        "reason_codes": [
-          "failed invoice",
-          "large account"
-        ],
-        "risk_band": "medium",
-        "risk_score": 62
-      },
-      {
-        "company": "Signal 400",
-        "customer_id": "cus_demo_0400",
+        "company": "Harbor 372",
+        "customer_id": "cus_demo_0372",
         "last_invoice_status": "open",
         "mrr": 499,
         "reason_codes": [
           "failed invoice",
           "large account"
         ],
-        "risk_band": "medium",
-        "risk_score": 62
+        "risk_band": "high",
+        "risk_score": 100
       },
       {
-        "company": "Pioneer 433",
-        "customer_id": "cus_demo_0433",
+        "company": "Harbor 111",
+        "customer_id": "cus_demo_0111",
+        "last_invoice_status": "open",
+        "mrr": 49,
+        "reason_codes": [
+          "failed invoice",
+          "recent contraction"
+        ],
+        "risk_band": "high",
+        "risk_score": 100
+      },
+      {
+        "company": "Signal 370",
+        "customer_id": "cus_demo_0370",
+        "last_invoice_status": "open",
+        "mrr": 49,
+        "reason_codes": [
+          "failed invoice",
+          "recent contraction"
+        ],
+        "risk_band": "high",
+        "risk_score": 100
+      },
+      {
+        "company": "Atlas 031",
+        "customer_id": "cus_demo_0031",
         "last_invoice_status": "open",
         "mrr": 499,
         "reason_codes": [
           "failed invoice",
           "large account"
         ],
-        "risk_band": "medium",
-        "risk_score": 62
+        "risk_band": "high",
+        "risk_score": 87
       },
       {
-        "company": "Craft 452",
-        "customer_id": "cus_demo_0452",
+        "company": "Beacon 062",
+        "customer_id": "cus_demo_0062",
         "last_invoice_status": "open",
         "mrr": 499,
         "reason_codes": [
           "failed invoice",
           "large account"
         ],
-        "risk_band": "medium",
-        "risk_score": 62
+        "risk_band": "high",
+        "risk_score": 87
       },
       {
-        "company": "Craft 120",
-        "customer_id": "cus_demo_0120",
+        "company": "Ledger 093",
+        "customer_id": "cus_demo_0093",
         "last_invoice_status": "open",
-        "mrr": 149,
+        "mrr": 499,
         "reason_codes": [
-          "failed invoice"
+          "failed invoice",
+          "large account"
         ],
-        "risk_band": "medium",
-        "risk_score": 50
+        "risk_band": "high",
+        "risk_score": 87
       },
       {
-        "company": "Summit 155",
+        "company": "Beacon 124",
+        "customer_id": "cus_demo_0124",
+        "last_invoice_status": "open",
+        "mrr": 499,
+        "reason_codes": [
+          "failed invoice",
+          "large account"
+        ],
+        "risk_band": "high",
+        "risk_score": 87
+      },
+      {
+        "company": "Craft 155",
         "customer_id": "cus_demo_0155",
         "last_invoice_status": "open",
-        "mrr": 149,
-        "reason_codes": [
-          "failed invoice"
-        ],
-        "risk_band": "medium",
-        "risk_score": 50
-      },
-      {
-        "company": "Beacon 402",
-        "customer_id": "cus_demo_0402",
-        "last_invoice_status": "open",
-        "mrr": 149,
-        "reason_codes": [
-          "failed invoice"
-        ],
-        "risk_band": "medium",
-        "risk_score": 50
-      },
-      {
-        "company": "Harbor 451",
-        "customer_id": "cus_demo_0451",
-        "last_invoice_status": "open",
-        "mrr": 149,
-        "reason_codes": [
-          "failed invoice"
-        ],
-        "risk_band": "medium",
-        "risk_score": 50
-      },
-      {
-        "company": "Beacon 129",
-        "customer_id": "cus_demo_0129",
-        "last_invoice_status": "open",
-        "mrr": 49,
-        "reason_codes": [
-          "failed invoice"
-        ],
-        "risk_band": "medium",
-        "risk_score": 50
-      },
-      {
-        "company": "Signal 143",
-        "customer_id": "cus_demo_0143",
-        "last_invoice_status": "open",
-        "mrr": 49,
-        "reason_codes": [
-          "failed invoice"
-        ],
-        "risk_band": "medium",
-        "risk_score": 50
-      },
-      {
-        "company": "Vector 152",
-        "customer_id": "cus_demo_0152",
-        "last_invoice_status": "open",
-        "mrr": 49,
-        "reason_codes": [
-          "failed invoice"
-        ],
-        "risk_band": "medium",
-        "risk_score": 50
-      },
-      {
-        "company": "Atlas 178",
-        "customer_id": "cus_demo_0178",
-        "last_invoice_status": "open",
-        "mrr": 49,
-        "reason_codes": [
-          "failed invoice"
-        ],
-        "risk_band": "medium",
-        "risk_score": 50
-      },
-      {
-        "company": "Northstar 179",
-        "customer_id": "cus_demo_0179",
-        "last_invoice_status": "open",
-        "mrr": 49,
-        "reason_codes": [
-          "failed invoice"
-        ],
-        "risk_band": "medium",
-        "risk_score": 50
-      },
-      {
-        "company": "Signal 221",
-        "customer_id": "cus_demo_0221",
-        "last_invoice_status": "open",
-        "mrr": 49,
-        "reason_codes": [
-          "failed invoice"
-        ],
-        "risk_band": "medium",
-        "risk_score": 50
-      },
-      {
-        "company": "Atlas 390",
-        "customer_id": "cus_demo_0390",
-        "last_invoice_status": "open",
-        "mrr": 49,
-        "reason_codes": [
-          "failed invoice"
-        ],
-        "risk_band": "medium",
-        "risk_score": 50
-      },
-      {
-        "company": "Atlas 394",
-        "customer_id": "cus_demo_0394",
-        "last_invoice_status": "open",
-        "mrr": 49,
-        "reason_codes": [
-          "failed invoice"
-        ],
-        "risk_band": "medium",
-        "risk_score": 50
-      },
-      {
-        "company": "Ledger 457",
-        "customer_id": "cus_demo_0457",
-        "last_invoice_status": "open",
-        "mrr": 49,
-        "reason_codes": [
-          "failed invoice"
-        ],
-        "risk_band": "medium",
-        "risk_score": 50
-      },
-      {
-        "company": "Ledger 458",
-        "customer_id": "cus_demo_0458",
-        "last_invoice_status": "open",
-        "mrr": 49,
-        "reason_codes": [
-          "failed invoice"
-        ],
-        "risk_band": "medium",
-        "risk_score": 50
-      },
-      {
-        "company": "Summit 030",
-        "customer_id": "cus_demo_0030",
-        "last_invoice_status": "open",
-        "mrr": 998,
+        "mrr": 499,
         "reason_codes": [
           "failed invoice",
           "large account"
         ],
-        "risk_band": "medium",
-        "risk_score": 37
+        "risk_band": "high",
+        "risk_score": 87
       },
       {
-        "company": "Ledger 144",
-        "customer_id": "cus_demo_0144",
+        "company": "Summit 186",
+        "customer_id": "cus_demo_0186",
         "last_invoice_status": "open",
-        "mrr": 998,
+        "mrr": 499,
         "reason_codes": [
           "failed invoice",
           "large account"
         ],
-        "risk_band": "medium",
-        "risk_score": 37
+        "risk_band": "high",
+        "risk_score": 87
+      },
+      {
+        "company": "Northstar 217",
+        "customer_id": "cus_demo_0217",
+        "last_invoice_status": "open",
+        "mrr": 499,
+        "reason_codes": [
+          "failed invoice",
+          "large account"
+        ],
+        "risk_band": "high",
+        "risk_score": 87
+      },
+      {
+        "company": "Summit 248",
+        "customer_id": "cus_demo_0248",
+        "last_invoice_status": "open",
+        "mrr": 499,
+        "reason_codes": [
+          "failed invoice",
+          "large account"
+        ],
+        "risk_band": "high",
+        "risk_score": 87
+      },
+      {
+        "company": "Northstar 279",
+        "customer_id": "cus_demo_0279",
+        "last_invoice_status": "open",
+        "mrr": 499,
+        "reason_codes": [
+          "failed invoice",
+          "large account"
+        ],
+        "risk_band": "high",
+        "risk_score": 87
+      },
+      {
+        "company": "Northstar 310",
+        "customer_id": "cus_demo_0310",
+        "last_invoice_status": "open",
+        "mrr": 499,
+        "reason_codes": [
+          "failed invoice",
+          "large account"
+        ],
+        "risk_band": "high",
+        "risk_score": 87
+      },
+      {
+        "company": "Beacon 341",
+        "customer_id": "cus_demo_0341",
+        "last_invoice_status": "open",
+        "mrr": 499,
+        "reason_codes": [
+          "failed invoice",
+          "large account"
+        ],
+        "risk_band": "high",
+        "risk_score": 87
+      },
+      {
+        "company": "Craft 403",
+        "customer_id": "cus_demo_0403",
+        "last_invoice_status": "open",
+        "mrr": 499,
+        "reason_codes": [
+          "failed invoice",
+          "large account"
+        ],
+        "risk_band": "high",
+        "risk_score": 87
+      },
+      {
+        "company": "Vector 434",
+        "customer_id": "cus_demo_0434",
+        "last_invoice_status": "open",
+        "mrr": 499,
+        "reason_codes": [
+          "failed invoice",
+          "large account"
+        ],
+        "risk_band": "high",
+        "risk_score": 87
+      },
+      {
+        "company": "Vector 037",
+        "customer_id": "cus_demo_0037",
+        "last_invoice_status": "open",
+        "mrr": 49,
+        "reason_codes": [
+          "failed invoice",
+          "recent contraction"
+        ],
+        "risk_band": "high",
+        "risk_score": 80
+      },
+      {
+        "company": "Atlas 074",
+        "customer_id": "cus_demo_0074",
+        "last_invoice_status": "open",
+        "mrr": 49,
+        "reason_codes": [
+          "failed invoice",
+          "recent contraction"
+        ],
+        "risk_band": "high",
+        "risk_score": 80
+      },
+      {
+        "company": "Craft 148",
+        "customer_id": "cus_demo_0148",
+        "last_invoice_status": "open",
+        "mrr": 49,
+        "reason_codes": [
+          "failed invoice",
+          "recent contraction"
+        ],
+        "risk_band": "high",
+        "risk_score": 80
+      },
+      {
+        "company": "Vector 185",
+        "customer_id": "cus_demo_0185",
+        "last_invoice_status": "open",
+        "mrr": 49,
+        "reason_codes": [
+          "failed invoice",
+          "recent contraction"
+        ],
+        "risk_band": "high",
+        "risk_score": 80
       }
     ],
     "tenant_id": "demo"
@@ -234,267 +248,200 @@
     "cohorts": [
       {
         "cohort": "2025-09-01",
-        "customers": 25,
+        "customers": 12,
         "values": [
           {
             "age_month": 0,
-            "retained_customers": 25,
+            "retained_customers": 12,
             "retention_pct": 1.0
           },
           {
             "age_month": 1,
-            "retained_customers": 25,
+            "retained_customers": 12,
             "retention_pct": 1.0
           },
           {
             "age_month": 2,
-            "retained_customers": 25,
+            "retained_customers": 12,
             "retention_pct": 1.0
           },
           {
             "age_month": 3,
-            "retained_customers": 25,
-            "retention_pct": 1.0
+            "retained_customers": 11,
+            "retention_pct": 0.917
           },
           {
             "age_month": 4,
-            "retained_customers": 25,
-            "retention_pct": 1.0
+            "retained_customers": 11,
+            "retention_pct": 0.917
           },
           {
             "age_month": 5,
-            "retained_customers": 25,
-            "retention_pct": 1.0
+            "retained_customers": 11,
+            "retention_pct": 0.917
           },
           {
             "age_month": 6,
-            "retained_customers": 25,
-            "retention_pct": 1.0
+            "retained_customers": 11,
+            "retention_pct": 0.917
           },
           {
             "age_month": 7,
-            "retained_customers": 25,
-            "retention_pct": 1.0
+            "retained_customers": 11,
+            "retention_pct": 0.917
           },
           {
             "age_month": 8,
-            "retained_customers": 25,
-            "retention_pct": 1.0
+            "retained_customers": 11,
+            "retention_pct": 0.917
           },
           {
             "age_month": 9,
-            "retained_customers": 25,
-            "retention_pct": 1.0
+            "retained_customers": 10,
+            "retention_pct": 0.833
           }
         ]
       },
       {
         "cohort": "2025-10-01",
-        "customers": 10,
+        "customers": 13,
         "values": [
           {
             "age_month": 0,
-            "retained_customers": 10,
+            "retained_customers": 13,
             "retention_pct": 1.0
           },
           {
             "age_month": 1,
-            "retained_customers": 10,
+            "retained_customers": 13,
             "retention_pct": 1.0
           },
           {
             "age_month": 2,
-            "retained_customers": 10,
-            "retention_pct": 1.0
+            "retained_customers": 12,
+            "retention_pct": 0.923
           },
           {
             "age_month": 3,
-            "retained_customers": 10,
-            "retention_pct": 1.0
+            "retained_customers": 12,
+            "retention_pct": 0.923
           },
           {
             "age_month": 4,
-            "retained_customers": 10,
-            "retention_pct": 1.0
+            "retained_customers": 12,
+            "retention_pct": 0.923
           },
           {
             "age_month": 5,
-            "retained_customers": 10,
-            "retention_pct": 1.0
+            "retained_customers": 12,
+            "retention_pct": 0.923
           },
           {
             "age_month": 6,
-            "retained_customers": 10,
-            "retention_pct": 1.0
+            "retained_customers": 12,
+            "retention_pct": 0.923
           },
           {
             "age_month": 7,
-            "retained_customers": 10,
-            "retention_pct": 1.0
+            "retained_customers": 12,
+            "retention_pct": 0.923
           },
           {
             "age_month": 8,
-            "retained_customers": 10,
-            "retention_pct": 1.0
+            "retained_customers": 12,
+            "retention_pct": 0.923
           }
         ]
       },
       {
         "cohort": "2025-11-01",
-        "customers": 16,
+        "customers": 13,
         "values": [
           {
             "age_month": 0,
-            "retained_customers": 16,
+            "retained_customers": 13,
             "retention_pct": 1.0
           },
           {
             "age_month": 1,
-            "retained_customers": 16,
+            "retained_customers": 13,
             "retention_pct": 1.0
           },
           {
             "age_month": 2,
-            "retained_customers": 16,
-            "retention_pct": 1.0
+            "retained_customers": 12,
+            "retention_pct": 0.923
           },
           {
             "age_month": 3,
-            "retained_customers": 16,
-            "retention_pct": 1.0
+            "retained_customers": 12,
+            "retention_pct": 0.923
           },
           {
             "age_month": 4,
-            "retained_customers": 16,
-            "retention_pct": 1.0
+            "retained_customers": 12,
+            "retention_pct": 0.923
           },
           {
             "age_month": 5,
-            "retained_customers": 16,
-            "retention_pct": 1.0
+            "retained_customers": 12,
+            "retention_pct": 0.923
           },
           {
             "age_month": 6,
-            "retained_customers": 16,
-            "retention_pct": 1.0
+            "retained_customers": 12,
+            "retention_pct": 0.923
           },
           {
             "age_month": 7,
-            "retained_customers": 16,
-            "retention_pct": 1.0
+            "retained_customers": 12,
+            "retention_pct": 0.923
           }
         ]
       },
       {
         "cohort": "2025-12-01",
-        "customers": 16,
+        "customers": 17,
         "values": [
           {
             "age_month": 0,
-            "retained_customers": 16,
+            "retained_customers": 17,
             "retention_pct": 1.0
           },
           {
             "age_month": 1,
-            "retained_customers": 16,
+            "retained_customers": 17,
             "retention_pct": 1.0
           },
           {
             "age_month": 2,
             "retained_customers": 16,
-            "retention_pct": 1.0
+            "retention_pct": 0.941
           },
           {
             "age_month": 3,
-            "retained_customers": 16,
-            "retention_pct": 1.0
+            "retained_customers": 14,
+            "retention_pct": 0.824
           },
           {
             "age_month": 4,
-            "retained_customers": 16,
-            "retention_pct": 1.0
+            "retained_customers": 14,
+            "retention_pct": 0.824
           },
           {
             "age_month": 5,
-            "retained_customers": 16,
-            "retention_pct": 1.0
+            "retained_customers": 14,
+            "retention_pct": 0.824
           },
           {
             "age_month": 6,
-            "retained_customers": 16,
-            "retention_pct": 1.0
+            "retained_customers": 14,
+            "retention_pct": 0.824
           }
         ]
       },
       {
         "cohort": "2026-01-01",
-        "customers": 31,
-        "values": [
-          {
-            "age_month": 0,
-            "retained_customers": 31,
-            "retention_pct": 1.0
-          },
-          {
-            "age_month": 1,
-            "retained_customers": 31,
-            "retention_pct": 1.0
-          },
-          {
-            "age_month": 2,
-            "retained_customers": 31,
-            "retention_pct": 1.0
-          },
-          {
-            "age_month": 3,
-            "retained_customers": 31,
-            "retention_pct": 1.0
-          },
-          {
-            "age_month": 4,
-            "retained_customers": 31,
-            "retention_pct": 1.0
-          },
-          {
-            "age_month": 5,
-            "retained_customers": 31,
-            "retention_pct": 1.0
-          }
-        ]
-      },
-      {
-        "cohort": "2026-02-01",
-        "customers": 21,
-        "values": [
-          {
-            "age_month": 0,
-            "retained_customers": 21,
-            "retention_pct": 1.0
-          },
-          {
-            "age_month": 1,
-            "retained_customers": 21,
-            "retention_pct": 1.0
-          },
-          {
-            "age_month": 2,
-            "retained_customers": 21,
-            "retention_pct": 1.0
-          },
-          {
-            "age_month": 3,
-            "retained_customers": 21,
-            "retention_pct": 1.0
-          },
-          {
-            "age_month": 4,
-            "retained_customers": 21,
-            "retention_pct": 1.0
-          }
-        ]
-      },
-      {
-        "cohort": "2026-03-01",
         "customers": 19,
         "values": [
           {
@@ -514,55 +461,122 @@
           },
           {
             "age_month": 3,
-            "retained_customers": 19,
+            "retained_customers": 18,
+            "retention_pct": 0.947
+          },
+          {
+            "age_month": 4,
+            "retained_customers": 17,
+            "retention_pct": 0.895
+          },
+          {
+            "age_month": 5,
+            "retained_customers": 17,
+            "retention_pct": 0.895
+          }
+        ]
+      },
+      {
+        "cohort": "2026-02-01",
+        "customers": 13,
+        "values": [
+          {
+            "age_month": 0,
+            "retained_customers": 13,
             "retention_pct": 1.0
+          },
+          {
+            "age_month": 1,
+            "retained_customers": 13,
+            "retention_pct": 1.0
+          },
+          {
+            "age_month": 2,
+            "retained_customers": 12,
+            "retention_pct": 0.923
+          },
+          {
+            "age_month": 3,
+            "retained_customers": 11,
+            "retention_pct": 0.846
+          },
+          {
+            "age_month": 4,
+            "retained_customers": 11,
+            "retention_pct": 0.846
+          }
+        ]
+      },
+      {
+        "cohort": "2026-03-01",
+        "customers": 16,
+        "values": [
+          {
+            "age_month": 0,
+            "retained_customers": 16,
+            "retention_pct": 1.0
+          },
+          {
+            "age_month": 1,
+            "retained_customers": 16,
+            "retention_pct": 1.0
+          },
+          {
+            "age_month": 2,
+            "retained_customers": 15,
+            "retention_pct": 0.938
+          },
+          {
+            "age_month": 3,
+            "retained_customers": 14,
+            "retention_pct": 0.875
           }
         ]
       },
       {
         "cohort": "2026-04-01",
-        "customers": 22,
+        "customers": 15,
         "values": [
           {
             "age_month": 0,
-            "retained_customers": 22,
+            "retained_customers": 15,
             "retention_pct": 1.0
           },
           {
             "age_month": 1,
-            "retained_customers": 22,
+            "retained_customers": 15,
             "retention_pct": 1.0
           },
           {
             "age_month": 2,
-            "retained_customers": 22,
+            "retained_customers": 15,
             "retention_pct": 1.0
           }
         ]
       },
       {
         "cohort": "2026-05-01",
-        "customers": 11,
+        "customers": 10,
         "values": [
           {
             "age_month": 0,
-            "retained_customers": 11,
+            "retained_customers": 10,
             "retention_pct": 1.0
           },
           {
             "age_month": 1,
-            "retained_customers": 11,
+            "retained_customers": 10,
             "retention_pct": 1.0
           }
         ]
       },
       {
         "cohort": "2026-06-01",
-        "customers": 16,
+        "customers": 22,
         "values": [
           {
             "age_month": 0,
-            "retained_customers": 16,
+            "retained_customers": 22,
             "retention_pct": 1.0
           }
         ]
@@ -592,19 +606,19 @@
     "tables": [
       {
         "name": "raw.customers",
-        "rows": 525
+        "rows": 471
       },
       {
         "name": "raw.subscriptions",
-        "rows": 657
+        "rows": 678
       },
       {
         "name": "raw.subscription_items",
-        "rows": 657
+        "rows": 678
       },
       {
         "name": "raw.invoices",
-        "rows": 8017
+        "rows": 6735
       },
       {
         "name": "raw.prices",
@@ -615,342 +629,342 @@
   },
   "movement": {
     "latest": {
-      "churn": 0,
-      "contraction": 0,
-      "expansion": 0,
-      "new": 1884,
-      "reactivation": 298
+      "churn": -1191,
+      "contraction": -1550,
+      "expansion": 4900,
+      "new": 3777,
+      "reactivation": 1341
     },
     "months": [
       {
         "churn": 0,
         "contraction": 0,
-        "ending_mrr": 5309,
+        "ending_mrr": 4810,
         "expansion": 0,
         "month": "2024-01-01",
-        "net_new_mrr": 5309,
-        "new": 5309,
+        "net_new_mrr": 4810,
+        "new": 4810,
         "reactivation": 0,
         "starting_mrr": 0
       },
       {
         "churn": 0,
         "contraction": 0,
-        "ending_mrr": 6195,
+        "ending_mrr": 5402,
         "expansion": 0,
         "month": "2024-02-01",
-        "net_new_mrr": 886,
-        "new": 886,
+        "net_new_mrr": 592,
+        "new": 592,
         "reactivation": 0,
-        "starting_mrr": 5309
+        "starting_mrr": 4810
       },
       {
         "churn": 0,
         "contraction": 0,
-        "ending_mrr": 8624,
+        "ending_mrr": 6889,
         "expansion": 0,
         "month": "2024-03-01",
-        "net_new_mrr": 2429,
-        "new": 2429,
+        "net_new_mrr": 1487,
+        "new": 1487,
         "reactivation": 0,
-        "starting_mrr": 6195
+        "starting_mrr": 5402
       },
       {
-        "churn": 0,
+        "churn": -49,
         "contraction": 0,
-        "ending_mrr": 10757,
+        "ending_mrr": 7931,
         "expansion": 0,
         "month": "2024-04-01",
-        "net_new_mrr": 2133,
-        "new": 2133,
+        "net_new_mrr": 1042,
+        "new": 1091,
         "reactivation": 0,
-        "starting_mrr": 8624
+        "starting_mrr": 6889
       },
       {
         "churn": 0,
         "contraction": 0,
-        "ending_mrr": 12295,
-        "expansion": 100,
+        "ending_mrr": 9365,
+        "expansion": 0,
         "month": "2024-05-01",
-        "net_new_mrr": 1538,
-        "new": 1438,
+        "net_new_mrr": 1434,
+        "new": 1434,
         "reactivation": 0,
-        "starting_mrr": 10757
+        "starting_mrr": 7931
       },
       {
-        "churn": 0,
+        "churn": -296,
         "contraction": 0,
-        "ending_mrr": 13882,
-        "expansion": 200,
+        "ending_mrr": 12397,
+        "expansion": 450,
         "month": "2024-06-01",
-        "net_new_mrr": 1587,
-        "new": 1387,
+        "net_new_mrr": 3032,
+        "new": 2878,
         "reactivation": 0,
-        "starting_mrr": 12295
+        "starting_mrr": 9365
       },
       {
         "churn": 0,
         "contraction": 0,
-        "ending_mrr": 16367,
-        "expansion": 450,
+        "ending_mrr": 14334,
+        "expansion": 700,
         "month": "2024-07-01",
-        "net_new_mrr": 2485,
-        "new": 2035,
+        "net_new_mrr": 1937,
+        "new": 1237,
         "reactivation": 0,
-        "starting_mrr": 13882
+        "starting_mrr": 12397
       },
       {
-        "churn": 0,
+        "churn": -98,
         "contraction": 0,
-        "ending_mrr": 19948,
-        "expansion": 350,
+        "ending_mrr": 16875,
+        "expansion": 500,
         "month": "2024-08-01",
-        "net_new_mrr": 3581,
-        "new": 3231,
+        "net_new_mrr": 2541,
+        "new": 2139,
         "reactivation": 0,
-        "starting_mrr": 16367
+        "starting_mrr": 14334
       },
       {
-        "churn": 0,
+        "churn": -98,
         "contraction": 0,
-        "ending_mrr": 22685,
-        "expansion": 900,
+        "ending_mrr": 20509,
+        "expansion": 100,
         "month": "2024-09-01",
-        "net_new_mrr": 2737,
-        "new": 1837,
+        "net_new_mrr": 3634,
+        "new": 3632,
         "reactivation": 0,
-        "starting_mrr": 19948
-      },
-      {
-        "churn": -49,
-        "contraction": -450,
-        "ending_mrr": 24765,
-        "expansion": 350,
-        "month": "2024-10-01",
-        "net_new_mrr": 2080,
-        "new": 2229,
-        "reactivation": 0,
-        "starting_mrr": 22685
-      },
-      {
-        "churn": -49,
-        "contraction": 0,
-        "ending_mrr": 27453,
-        "expansion": 950,
-        "month": "2024-11-01",
-        "net_new_mrr": 2688,
-        "new": 1787,
-        "reactivation": 0,
-        "starting_mrr": 24765
-      },
-      {
-        "churn": -49,
-        "contraction": -100,
-        "ending_mrr": 29987,
-        "expansion": 450,
-        "month": "2024-12-01",
-        "net_new_mrr": 2534,
-        "new": 2233,
-        "reactivation": 0,
-        "starting_mrr": 27453
-      },
-      {
-        "churn": -147,
-        "contraction": 0,
-        "ending_mrr": 32517,
-        "expansion": 200,
-        "month": "2025-01-01",
-        "net_new_mrr": 2530,
-        "new": 2328,
-        "reactivation": 149,
-        "starting_mrr": 29987
-      },
-      {
-        "churn": -147,
-        "contraction": -100,
-        "ending_mrr": 35900,
-        "expansion": 450,
-        "month": "2025-02-01",
-        "net_new_mrr": 3383,
-        "new": 3031,
-        "reactivation": 149,
-        "starting_mrr": 32517
-      },
-      {
-        "churn": -697,
-        "contraction": -550,
-        "ending_mrr": 38335,
-        "expansion": 750,
-        "month": "2025-03-01",
-        "net_new_mrr": 2435,
-        "new": 2932,
-        "reactivation": 0,
-        "starting_mrr": 35900
+        "starting_mrr": 16875
       },
       {
         "churn": -247,
-        "contraction": -100,
-        "ending_mrr": 40321,
-        "expansion": 550,
-        "month": "2025-04-01",
-        "net_new_mrr": 1986,
-        "new": 1485,
-        "reactivation": 298,
-        "starting_mrr": 38335
+        "contraction": 0,
+        "ending_mrr": 21599,
+        "expansion": 200,
+        "month": "2024-10-01",
+        "net_new_mrr": 1090,
+        "new": 988,
+        "reactivation": 149,
+        "starting_mrr": 20509
       },
       {
-        "churn": 0,
+        "churn": -198,
         "contraction": 0,
-        "ending_mrr": 41459,
+        "ending_mrr": 22441,
         "expansion": 350,
-        "month": "2025-05-01",
-        "net_new_mrr": 1138,
-        "new": 639,
+        "month": "2024-11-01",
+        "net_new_mrr": 842,
+        "new": 690,
+        "reactivation": 0,
+        "starting_mrr": 21599
+      },
+      {
+        "churn": -147,
+        "contraction": 0,
+        "ending_mrr": 24284,
+        "expansion": 200,
+        "month": "2024-12-01",
+        "net_new_mrr": 1843,
+        "new": 1790,
+        "reactivation": 0,
+        "starting_mrr": 22441
+      },
+      {
+        "churn": -296,
+        "contraction": 0,
+        "ending_mrr": 27806,
+        "expansion": 800,
+        "month": "2025-01-01",
+        "net_new_mrr": 3522,
+        "new": 2969,
+        "reactivation": 49,
+        "starting_mrr": 24284
+      },
+      {
+        "churn": -298,
+        "contraction": -200,
+        "ending_mrr": 31438,
+        "expansion": 650,
+        "month": "2025-02-01",
+        "net_new_mrr": 3632,
+        "new": 3331,
         "reactivation": 149,
-        "starting_mrr": 40321
+        "starting_mrr": 27806
+      },
+      {
+        "churn": -396,
+        "contraction": 0,
+        "ending_mrr": 33228,
+        "expansion": 200,
+        "month": "2025-03-01",
+        "net_new_mrr": 1790,
+        "new": 1986,
+        "reactivation": 0,
+        "starting_mrr": 31438
+      },
+      {
+        "churn": -198,
+        "contraction": 0,
+        "ending_mrr": 36610,
+        "expansion": 450,
+        "month": "2025-04-01",
+        "net_new_mrr": 3382,
+        "new": 2482,
+        "reactivation": 648,
+        "starting_mrr": 33228
+      },
+      {
+        "churn": -149,
+        "contraction": -100,
+        "ending_mrr": 38998,
+        "expansion": 100,
+        "month": "2025-05-01",
+        "net_new_mrr": 2388,
+        "new": 2537,
+        "reactivation": 0,
+        "starting_mrr": 36610
+      },
+      {
+        "churn": -1394,
+        "contraction": -300,
+        "ending_mrr": 41480,
+        "expansion": 200,
+        "month": "2025-06-01",
+        "net_new_mrr": 2482,
+        "new": 3179,
+        "reactivation": 797,
+        "starting_mrr": 38998
+      },
+      {
+        "churn": -2593,
+        "contraction": 0,
+        "ending_mrr": 42966,
+        "expansion": 700,
+        "month": "2025-07-01",
+        "net_new_mrr": 1486,
+        "new": 3230,
+        "reactivation": 149,
+        "starting_mrr": 41480
+      },
+      {
+        "churn": -98,
+        "contraction": 0,
+        "ending_mrr": 44306,
+        "expansion": 550,
+        "month": "2025-08-01",
+        "net_new_mrr": 1340,
+        "new": 888,
+        "reactivation": 0,
+        "starting_mrr": 42966
+      },
+      {
+        "churn": -2292,
+        "contraction": -100,
+        "ending_mrr": 45249,
+        "expansion": 450,
+        "month": "2025-09-01",
+        "net_new_mrr": 943,
+        "new": 1738,
+        "reactivation": 1147,
+        "starting_mrr": 44306
       },
       {
         "churn": -347,
         "contraction": 0,
-        "ending_mrr": 42752,
-        "expansion": 550,
-        "month": "2025-06-01",
-        "net_new_mrr": 1293,
-        "new": 941,
-        "reactivation": 149,
-        "starting_mrr": 41459
-      },
-      {
-        "churn": -548,
-        "contraction": 0,
-        "ending_mrr": 46076,
-        "expansion": 550,
-        "month": "2025-07-01",
-        "net_new_mrr": 3324,
-        "new": 3024,
-        "reactivation": 298,
-        "starting_mrr": 42752
-      },
-      {
-        "churn": 0,
-        "contraction": -200,
-        "ending_mrr": 48466,
-        "expansion": 800,
-        "month": "2025-08-01",
-        "net_new_mrr": 2390,
-        "new": 1790,
-        "reactivation": 0,
-        "starting_mrr": 46076
-      },
-      {
-        "churn": -49,
-        "contraction": -450,
-        "ending_mrr": 52840,
-        "expansion": 300,
-        "month": "2025-09-01",
-        "net_new_mrr": 4374,
-        "new": 4573,
-        "reactivation": 0,
-        "starting_mrr": 48466
-      },
-      {
-        "churn": -49,
-        "contraction": 0,
-        "ending_mrr": 53830,
-        "expansion": 100,
+        "ending_mrr": 47188,
+        "expansion": 1000,
         "month": "2025-10-01",
-        "net_new_mrr": 990,
-        "new": 790,
+        "net_new_mrr": 1939,
+        "new": 1137,
         "reactivation": 149,
-        "starting_mrr": 52840
-      },
-      {
-        "churn": 0,
-        "contraction": -100,
-        "ending_mrr": 55264,
-        "expansion": 450,
-        "month": "2025-11-01",
-        "net_new_mrr": 1434,
-        "new": 1084,
-        "reactivation": 0,
-        "starting_mrr": 53830
-      },
-      {
-        "churn": 0,
-        "contraction": -200,
-        "ending_mrr": 57797,
-        "expansion": 400,
-        "month": "2025-12-01",
-        "net_new_mrr": 2533,
-        "new": 2184,
-        "reactivation": 149,
-        "starting_mrr": 55264
+        "starting_mrr": 45249
       },
       {
         "churn": 0,
         "contraction": 0,
-        "ending_mrr": 61365,
-        "expansion": 550,
-        "month": "2026-01-01",
-        "net_new_mrr": 3568,
-        "new": 2869,
+        "ending_mrr": 49174,
+        "expansion": 700,
+        "month": "2025-11-01",
+        "net_new_mrr": 1986,
+        "new": 1137,
         "reactivation": 149,
-        "starting_mrr": 57797
+        "starting_mrr": 47188
+      },
+      {
+        "churn": -396,
+        "contraction": 0,
+        "ending_mrr": 50510,
+        "expansion": 550,
+        "month": "2025-12-01",
+        "net_new_mrr": 1336,
+        "new": 1133,
+        "reactivation": 49,
+        "starting_mrr": 49174
+      },
+      {
+        "churn": -198,
+        "contraction": 0,
+        "ending_mrr": 52441,
+        "expansion": 0,
+        "month": "2026-01-01",
+        "net_new_mrr": 1931,
+        "new": 1831,
+        "reactivation": 298,
+        "starting_mrr": 50510
       },
       {
         "churn": -49,
-        "contraction": 0,
-        "ending_mrr": 64445,
-        "expansion": 500,
+        "contraction": -200,
+        "ending_mrr": 54728,
+        "expansion": 450,
         "month": "2026-02-01",
-        "net_new_mrr": 3080,
-        "new": 2629,
+        "net_new_mrr": 2287,
+        "new": 2086,
         "reactivation": 0,
-        "starting_mrr": 61365
+        "starting_mrr": 52441
       },
       {
-        "churn": -746,
-        "contraction": -450,
-        "ending_mrr": 65030,
+        "churn": -1040,
+        "contraction": 0,
+        "ending_mrr": 56520,
         "expansion": 0,
         "month": "2026-03-01",
-        "net_new_mrr": 585,
-        "new": 1781,
-        "reactivation": 0,
-        "starting_mrr": 64445
+        "net_new_mrr": 1792,
+        "new": 2683,
+        "reactivation": 149,
+        "starting_mrr": 54728
       },
       {
-        "churn": 0,
+        "churn": -198,
         "contraction": 0,
-        "ending_mrr": 68907,
-        "expansion": 100,
+        "ending_mrr": 57707,
+        "expansion": 350,
         "month": "2026-04-01",
-        "net_new_mrr": 3877,
-        "new": 3777,
+        "net_new_mrr": 1187,
+        "new": 1035,
         "reactivation": 0,
-        "starting_mrr": 65030
+        "starting_mrr": 56520
       },
       {
-        "churn": 0,
+        "churn": -247,
         "contraction": 0,
-        "ending_mrr": 71644,
+        "ending_mrr": 58700,
         "expansion": 0,
         "month": "2026-05-01",
-        "net_new_mrr": 2737,
-        "new": 2737,
+        "net_new_mrr": 993,
+        "new": 1240,
         "reactivation": 0,
-        "starting_mrr": 68907
+        "starting_mrr": 57707
       },
       {
-        "churn": 0,
-        "contraction": 0,
-        "ending_mrr": 73826,
-        "expansion": 0,
+        "churn": -1191,
+        "contraction": -1550,
+        "ending_mrr": 65977,
+        "expansion": 4900,
         "month": "2026-06-01",
-        "net_new_mrr": 2182,
-        "new": 1884,
-        "reactivation": 298,
-        "starting_mrr": 71644
+        "net_new_mrr": 7277,
+        "new": 3777,
+        "reactivation": 1341,
+        "starting_mrr": 58700
       }
     ],
     "tenant_id": "demo"
@@ -958,89 +972,89 @@
   "overview": {
     "as_of_month": "2026-06-01",
     "current": {
-      "active_customers": 511,
-      "arpa": 144,
-      "arr": 885912,
-      "grr": 1.0,
-      "logo_churn_pct": 0.0,
-      "mrr": 73826,
-      "net_new_mrr": 2182,
-      "nrr": 1.0,
-      "risk_weighted_mrr": 2828
+      "active_customers": 415,
+      "arpa": 159,
+      "arr": 791724,
+      "grr": 0.953,
+      "logo_churn_pct": 0.023,
+      "mrr": 65977,
+      "net_new_mrr": 7277,
+      "nrr": 1.037,
+      "risk_weighted_mrr": 6397
     },
     "tenant_id": "demo",
     "trend": [
       {
-        "active_customers": 317,
+        "active_customers": 278,
         "month": "2025-07-01",
-        "mrr": 46076,
-        "net_new_mrr": 3324
+        "mrr": 42966,
+        "net_new_mrr": 1486
       },
       {
-        "active_customers": 326,
+        "active_customers": 288,
         "month": "2025-08-01",
-        "mrr": 48466,
-        "net_new_mrr": 2390
+        "mrr": 44306,
+        "net_new_mrr": 1340
       },
       {
-        "active_customers": 350,
+        "active_customers": 296,
         "month": "2025-09-01",
-        "mrr": 52840,
-        "net_new_mrr": 4374
+        "mrr": 45249,
+        "net_new_mrr": 943
       },
       {
-        "active_customers": 360,
+        "active_customers": 307,
         "month": "2025-10-01",
-        "mrr": 53830,
-        "net_new_mrr": 990
+        "mrr": 47188,
+        "net_new_mrr": 1939
       },
       {
-        "active_customers": 376,
+        "active_customers": 321,
         "month": "2025-11-01",
-        "mrr": 55264,
-        "net_new_mrr": 1434
+        "mrr": 49174,
+        "net_new_mrr": 1986
+      },
+      {
+        "active_customers": 335,
+        "month": "2025-12-01",
+        "mrr": 50510,
+        "net_new_mrr": 1336
+      },
+      {
+        "active_customers": 354,
+        "month": "2026-01-01",
+        "mrr": 52441,
+        "net_new_mrr": 1931
+      },
+      {
+        "active_customers": 366,
+        "month": "2026-02-01",
+        "mrr": 54728,
+        "net_new_mrr": 2287
+      },
+      {
+        "active_customers": 373,
+        "month": "2026-03-01",
+        "mrr": 56520,
+        "net_new_mrr": 1792
+      },
+      {
+        "active_customers": 386,
+        "month": "2026-04-01",
+        "mrr": 57707,
+        "net_new_mrr": 1187
       },
       {
         "active_customers": 393,
-        "month": "2025-12-01",
-        "mrr": 57797,
-        "net_new_mrr": 2533
-      },
-      {
-        "active_customers": 425,
-        "month": "2026-01-01",
-        "mrr": 61365,
-        "net_new_mrr": 3568
-      },
-      {
-        "active_customers": 445,
-        "month": "2026-02-01",
-        "mrr": 64445,
-        "net_new_mrr": 3080
-      },
-      {
-        "active_customers": 460,
-        "month": "2026-03-01",
-        "mrr": 65030,
-        "net_new_mrr": 585
-      },
-      {
-        "active_customers": 482,
-        "month": "2026-04-01",
-        "mrr": 68907,
-        "net_new_mrr": 3877
-      },
-      {
-        "active_customers": 493,
         "month": "2026-05-01",
-        "mrr": 71644,
-        "net_new_mrr": 2737
+        "mrr": 58700,
+        "net_new_mrr": 993
       },
       {
-        "active_customers": 511,
+        "active_customers": 415,
         "month": "2026-06-01",
-        "mrr": 73826,
-        "net_new_mrr": 2182
+        "mrr": 65977,
+        "net_new_mrr": 7277
       }
     ]
   },

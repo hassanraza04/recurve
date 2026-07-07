@@ -69,6 +69,7 @@ export default async function Home() {
               <Kpi label="ARPA" value={money(current.arpa)} href="#lineage" />
               <Kpi label="MRR at risk" value={money(current.risk_weighted_mrr)} tone="warn" href="#lineage" />
             </div>
+            <Insights metrics={metrics} />
           </div>
           <TrendChart metrics={metrics} />
         </div>
@@ -223,7 +224,10 @@ function SectionLabel({ children }: { children: ReactNode }) {
 }
 
 function TrendChart({ metrics }: { metrics: DemoMetrics }) {
-  const max = Math.max(...metrics.overview.trend.map((point) => point.mrr));
+  const values = metrics.overview.trend.map((point) => point.mrr);
+  const min = Math.min(...values);
+  const range = Math.max(1, Math.max(...values) - min);
+
   return (
     <div className="rounded border border-grey-200 bg-paper p-5">
       <div className="flex items-center justify-between">
@@ -233,19 +237,66 @@ function TrendChart({ metrics }: { metrics: DemoMetrics }) {
         </p>
       </div>
       <div className="mt-8 flex h-64 items-end gap-2">
-        {metrics.overview.trend.map((point) => (
-          <div className="flex flex-1 flex-col items-center gap-2" key={point.month}>
-            <div
-              className="w-full rounded-t bg-ink"
-              style={{ height: `${Math.max(8, (point.mrr / max) * 100)}%` }}
-              title={`${monthName(point.month)} ${money(point.mrr)}`}
-            />
-            <span className="font-mono text-[10px] text-grey-500">
-              {monthName(point.month).slice(0, 3)}
-            </span>
-          </div>
-        ))}
+        {metrics.overview.trend.map((point) => {
+          const height = 18 + ((point.mrr - min) / range) * 82;
+
+          return (
+            <div className="flex h-full flex-1 flex-col items-center gap-2" key={point.month}>
+              <div className="flex h-56 w-full items-end border-b border-grey-200">
+                <div
+                  className="w-full rounded-t bg-ink"
+                  style={{ height: `${height}%` }}
+                  title={`${monthName(point.month)} ${money(point.mrr)}`}
+                />
+              </div>
+              <span className="font-mono text-[10px] text-grey-500">
+                {monthName(point.month).slice(0, 3)}
+              </span>
+            </div>
+          );
+        })}
       </div>
+    </div>
+  );
+}
+
+function Insights({ metrics }: { metrics: DemoMetrics }) {
+  const current = metrics.overview.current;
+  const latest = metrics.movement.months.at(-1);
+  if (!latest) {
+    return null;
+  }
+
+  const lostMrr = Math.abs(latest.contraction + latest.churn);
+  const insightRows = [
+    {
+      label: "Growth quality",
+      value: `${percent(current.nrr)} NRR`,
+      detail: `${money(latest.expansion)} expansion offset ${money(lostMrr)} lost MRR.`,
+    },
+    {
+      label: "Churn pressure",
+      value: percent(current.logo_churn_pct),
+      detail: `${money(Math.abs(latest.churn))} churned MRR in ${monthName(latest.month)}.`,
+    },
+    {
+      label: "Risk focus",
+      value: money(current.risk_weighted_mrr),
+      detail: "Failed invoices and large accounts drive the watchlist.",
+    },
+  ];
+
+  return (
+    <div className="mt-6 rounded border border-grey-200 bg-paper">
+      {insightRows.map((row) => (
+        <div className="border-b border-grey-200 p-4 last:border-b-0" key={row.label}>
+          <div className="flex items-center justify-between gap-3">
+            <p className="text-xs uppercase text-grey-500">{row.label}</p>
+            <p className="font-mono text-sm text-ink">{row.value}</p>
+          </div>
+          <p className="mt-2 text-sm leading-6 text-grey-600">{row.detail}</p>
+        </div>
+      ))}
     </div>
   );
 }

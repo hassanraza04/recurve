@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from collections import Counter
 
+from pipeline.ingest.demo_metrics import build_demo_metrics
 from pipeline.ingest.seed_billing import (
     DEMO_TENANT_ID,
     SECONDARY_TENANT_ID,
@@ -50,3 +51,41 @@ def test_dataset_includes_second_tenant_for_isolation_checks() -> None:
     tenant_ids = {str(row["tenant_id"]) for row in _all_rows(dataset)}
 
     assert {DEMO_TENANT_ID, SECONDARY_TENANT_ID}.issubset(tenant_ids)
+
+
+def test_demo_metrics_surface_recent_revenue_story() -> None:
+    metrics = build_demo_metrics(build_demo_dataset())
+    current = metrics["overview"]["current"]
+    latest = metrics["movement"]["months"][-1]
+
+    assert current["nrr"] > 1.02
+    assert 0.85 <= current["grr"] < 1
+    assert current["logo_churn_pct"] > 0
+    assert latest["expansion"] > 0
+    assert latest["contraction"] < 0
+    assert latest["churn"] < 0
+    assert latest["reactivation"] > 0
+
+
+def test_demo_cohorts_have_imperfect_retention() -> None:
+    metrics = build_demo_metrics(build_demo_dataset())
+    retention_values = [
+        value["retention_pct"]
+        for cohort in metrics["cohorts"]["cohorts"]
+        for value in cohort["values"]
+        if value["age_month"] >= 2
+    ]
+
+    assert any(0.55 <= value < 0.95 for value in retention_values)
+    assert len(set(retention_values)) >= 4
+
+
+def test_demo_risk_accounts_have_clear_reason_mix() -> None:
+    metrics = build_demo_metrics(build_demo_dataset())
+    accounts = metrics["at_risk"]["accounts"]
+    reason_codes = {reason for account in accounts for reason in account["reason_codes"]}
+
+    assert any(account["risk_band"] == "high" for account in accounts)
+    assert "failed invoice" in reason_codes
+    assert "recent contraction" in reason_codes
+    assert "large account" in reason_codes
