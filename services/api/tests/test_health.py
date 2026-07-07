@@ -11,8 +11,8 @@ def test_health_ok():
     assert resp.json()["status"] == "ok"
 
 
-def test_connect_is_stubbed_until_p3():
-    # the real flow is built in P3; until then it must not pretend to work
+def test_connect_is_future_work():
+    # Stripe connect is future work. It must not pretend to work.
     resp = client.post(
         "/v1/connect",
         json={"tenant_id": "t_1", "restricted_key": "rk_test_1234567890", "mode": "test"},

@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 /*
-  Recurve design tokens — editorial fintech.
-  Near-black ink on warm paper. One signal color (green) for positive
+  Recurve design tokens. Editorial fintech.
+  Near-black ink on warm paper. One signal color, green, for positive
   movement + CTAs, one amber for at-risk/contraction. Greys for everything
   else. No gradients (the one subtle hero exception lives in the page, not here).
   Numerals are monospaced so columns align like a ledger.
@@ -24,11 +24,11 @@
   --color-grey-800: #232320;
   --color-grey-900: #131311;
 
-  /* signal green — positive movement, expansion, CTAs */
+  /* signal green for positive movement, expansion, CTAs */
   --color-signal: #16c172; /* fills + text on dark */
   --color-signal-ink: #0e8a50; /* darker, AA as text on paper */
 
-  /* amber — at-risk, contraction, warnings */
+  /* amber for at-risk, contraction, warnings */
   --color-amber: #e0a458; /* fills + text on dark */
   --color-amber-ink: #9a6b22; /* darker, AA as text on paper */
 

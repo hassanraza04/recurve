@@ -1,14 +1,18 @@
-# Orchestration (Dagster)
+# Orchestration
 
-Runs the pipeline `ingest → dbt → churn`, **partitioned by tenant**. Each tenant
-is a partition key; the schedule fans out across all tenants; new tenants are
-added as dynamic partitions on connect. Freshness and asset checks land in P3.
+Dagster runs the local demo pipeline by tenant partition.
 
-## Run locally
+## Assets
+
+- `stripe_raw`: writes deterministic demo raw tables to DuckDB for `tenant_id=demo`.
+- `dbt_marts`: runs dbt build against the local DuckDB warehouse.
+- `churn_scores`: records that v1 risk scores are built by `mart_risk_scores`.
+
+## Run
 
 ```bash
 cd pipeline/orchestration
 uv run dagster dev -m recurve_orchestration.definitions
 ```
 
-Then open the Dagster UI at http://localhost:3000 (asset bodies are stubbed until P3/P5).
+Add the `demo` dynamic partition in Dagster, then materialize the assets.

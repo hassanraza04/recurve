@@ -1,4 +1,4 @@
-# dbt connection profiles. No secrets live here — everything sensitive comes
+# dbt connection profiles. No secrets live here. Everything sensitive comes
 # from the environment. `dev` is the local DuckDB warehouse; `prod` is BigQuery
 # for the live deploy.
 recurve:

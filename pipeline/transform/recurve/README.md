@@ -1,26 +1,24 @@
-# Transform (dbt)
+# Transform
 
-Turns raw Stripe events into the metrics layer. Three layers:
+dbt turns raw Stripe-shaped demo data into dashboard marts.
 
-- **staging** — clean/cast, one model per source table, `tenant_id` preserved.
-- **intermediate** — the hard part: subscriptions → monthly periods → MRR
-  movement type (`new` / `expansion` / `contraction` / `churn` / `reactivation`).
-- **marts** — the §7 schema: `dim_customer` (SCD2 snapshot), `dim_plan`,
-  `dim_date`, `fct_mrr_monthly`, `fct_invoice`, `mart_churn_scores`.
+## Layers
 
-## Tenant isolation
+- staging: clean and cast raw tables while preserving `tenant_id`.
+- intermediate: expand active subscription periods into customer-month MRR.
+- marts: customers, plans, dates, invoice facts, MRR movement facts, and risk scores.
 
-Every model carries `tenant_id`. Custom dbt tests assert no row lacks a tenant
-and that a "tenant B sees nothing of tenant A" check holds. The live warehouse
-adds a BigQuery Row Access Policy keyed on `tenant_id`.
-
-## Run locally
-
-From this directory, with the env pointed at the local DuckDB warehouse:
+## Run
 
 ```bash
-uv run dbt deps
-uv run dbt build --profiles-dir .
+uv run dbt deps --project-dir pipeline/transform/recurve
+uv run dbt build --project-dir pipeline/transform/recurve --profiles-dir pipeline/transform/recurve
 ```
 
-Models, snapshots and tests are written in **P2**.
+## Quality Tests
+
+- no missing tenant IDs
+- tenant isolation
+- MRR movement reconciliation
+- no negative MRR
+- accepted values for movement and risk fields

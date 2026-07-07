@@ -24,7 +24,7 @@ const fraunces = Fraunces({
 });
 
 export const metadata: Metadata = {
-  title: "Recurve — know your recurring revenue cold",
+  title: "Recurve | know your recurring revenue cold",
   description:
     "Recurve turns your Stripe billing events into the metrics leadership runs on: MRR, the movement waterfall, cohort retention, NRR, and the accounts about to churn.",
 };

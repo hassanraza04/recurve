@@ -1,17 +1,16 @@
-"""Score one tenant's accounts into mart_churn_scores.
+"""Future trained churn scorer.
 
-Scaffold only — built in P5. Output grain: one row per (tenant, customer,
-score_date) with churn_probability, a risk_band, and top_features so the at-risk
-screen can show *why* an account is flagged, not just a number.
+v1 scores account risk in dbt with `mart_risk_scores`. This module is reserved
+for a future model artifact and per-tenant scoring job.
 """
 
 from __future__ import annotations
 
 
 def score_tenant(tenant_id: str) -> None:
-    """Load the model, score the tenant's active accounts, write mart_churn_scores.
+    """Load a future model and score the tenant's active accounts.
 
-    TODO(P5): pull current features for the tenant, predict probabilities,
-    derive risk bands, attach per-account top features, upsert into the mart.
+    TODO: predict probabilities, derive risk bands, attach top features, and
+    upsert model scores into the warehouse.
     """
-    raise NotImplementedError("churn scoring lands in P5")
+    raise NotImplementedError(f"trained churn scoring is future work for {tenant_id}")

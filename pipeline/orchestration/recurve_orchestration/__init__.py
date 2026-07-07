@@ -1,4 +1,4 @@
-"""Dagster orchestration for Recurve — ingest -> dbt -> churn model, per tenant."""
+"""Dagster orchestration for Recurve."""
 
 from .definitions import defs
 

@@ -1,10 +1,9 @@
-# Churn model (scikit-learn)
+# Churn And Risk
 
-Flags the accounts about to leave, with a reason.
+v1 ships an explainable risk score in dbt, not trained ML.
 
-- `train.py` — fit on leakage-free features; evaluate with **precision@k** (the
-  accounts a CS team can realistically call), not a vanity AUC.
-- `score.py` — score a tenant's active accounts into `mart_churn_scores`
-  (`churn_probability`, `risk_band`, `top_features`).
+The current risk output is `mart_risk_scores`. It uses failed invoices, recent
+contraction, account size, and a small watchlist baseline.
 
-Runs as a per-tenant Dagster asset. Built in **P5**.
+`train.py` and `score.py` remain as future work for a leakage-safe scikit-learn
+model once there is enough real history to evaluate precision at k honestly.
