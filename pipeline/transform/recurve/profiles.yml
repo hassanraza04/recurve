@@ -6,7 +6,7 @@ recurve:
   outputs:
     dev:
       type: duckdb
-      path: "{{ env_var('RECURVE_WAREHOUSE_PATH', 'dev.duckdb') }}"
+      path: "{{ env_var('RECURVE_WAREHOUSE_PATH', 'data/local/recurve.duckdb') }}"
       threads: 4
 
     prod:

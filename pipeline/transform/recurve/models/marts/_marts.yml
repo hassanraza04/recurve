@@ -37,7 +37,8 @@ models:
       - name: movement_type
         tests:
           - accepted_values:
-              values: ["new", "expansion", "contraction", "churn", "reactivation", "flat"]
+              arguments:
+                values: ["new", "expansion", "contraction", "churn", "reactivation", "flat"]
 
   - name: fct_invoice
     columns:
@@ -59,4 +60,5 @@ models:
       - name: risk_band
         tests:
           - accepted_values:
-              values: ["high", "medium", "low"]
+              arguments:
+                values: ["high", "medium", "low"]

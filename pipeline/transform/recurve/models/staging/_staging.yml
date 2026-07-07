@@ -30,7 +30,8 @@ models:
       - name: metadata_event
         tests:
           - accepted_values:
-              values: ["signup", "upgrade", "downgrade", "churn", "reactivation"]
+              arguments:
+                values: ["signup", "upgrade", "downgrade", "churn", "reactivation"]
 
   - name: stg_stripe_subscription_items
     columns:
