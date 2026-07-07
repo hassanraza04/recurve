@@ -260,9 +260,7 @@ def _customer_plan(
         ),
         churn_month=churn_month if churn_month and churn_month <= AS_OF_MONTH else None,
         reactivation_month=(
-            reactivation_month
-            if reactivation_month and reactivation_month <= AS_OF_MONTH
-            else None
+            reactivation_month if reactivation_month and reactivation_month <= AS_OF_MONTH else None
         ),
     )
 

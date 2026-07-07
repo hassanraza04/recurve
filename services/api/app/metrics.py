@@ -10,20 +10,15 @@ DEMO_TENANT_ID = "demo"
 
 
 class MetricsRepository(Protocol):
-    def overview(self, tenant_id: str) -> dict[str, Any]:
-        ...
+    def overview(self, tenant_id: str) -> dict[str, Any]: ...
 
-    def movement(self, tenant_id: str) -> dict[str, Any]:
-        ...
+    def movement(self, tenant_id: str) -> dict[str, Any]: ...
 
-    def cohorts(self, tenant_id: str) -> dict[str, Any]:
-        ...
+    def cohorts(self, tenant_id: str) -> dict[str, Any]: ...
 
-    def at_risk(self, tenant_id: str) -> dict[str, Any]:
-        ...
+    def at_risk(self, tenant_id: str) -> dict[str, Any]: ...
 
-    def lineage(self, tenant_id: str) -> dict[str, Any]:
-        ...
+    def lineage(self, tenant_id: str) -> dict[str, Any]: ...
 
 
 class HostedDemoTenantError(ValueError):
@@ -273,8 +268,7 @@ class DuckDBMetricsRepository:
                 {
                     "metric": "Net New MRR",
                     "definition": (
-                        "New plus expansion minus contraction minus churn "
-                        "plus reactivation."
+                        "New plus expansion minus contraction minus churn plus reactivation."
                     ),
                 },
                 {

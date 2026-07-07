@@ -288,8 +288,7 @@ def _lineage_payload(tenant_id: str, dataset: dict[str, list[dict[str, Any]]]) -
             {
                 "metric": "Risk score",
                 "definition": (
-                    "Explainable 0 to 100 account risk score from invoice "
-                    "and MRR signals."
+                    "Explainable 0 to 100 account risk score from invoice and MRR signals."
                 ),
             },
         ],
