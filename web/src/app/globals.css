@@ -1,28 +1,26 @@
 @import "tailwindcss";
 
 /*
-  Recurve design tokens. Editorial fintech.
-  Near-black ink on warm paper. One signal color, green, for positive
-  movement + CTAs, one amber for at-risk/contraction. Greys for everything
-  else. No gradients (the one subtle hero exception lives in the page, not here).
-  Numerals are monospaced so columns align like a ledger.
+  Recurve design tokens. Editorial fintech, shaped as a working product.
+  Near-black ink, soft paper, restrained greys, green for growth, amber for risk.
+  Numerals stay monospaced so the dashboard reads like a ledger.
 */
 @theme {
   /* ink + paper */
   --color-ink: #0b0b0c;
-  --color-paper: #fafaf7;
+  --color-paper: #fbfbf6;
 
-  /* warm grey ramp, paper-leaning */
-  --color-grey-50: #f4f4f1;
-  --color-grey-100: #e9e9e4;
-  --color-grey-200: #d7d7d0;
-  --color-grey-300: #bdbdb4;
-  --color-grey-400: #9a9a90;
-  --color-grey-500: #75756b;
-  --color-grey-600: #57574f;
-  --color-grey-700: #3c3c36;
-  --color-grey-800: #232320;
-  --color-grey-900: #131311;
+  /* neutral ramp, warm enough to keep the original Recurve tone */
+  --color-grey-50: #f3f3ee;
+  --color-grey-100: #e8e8df;
+  --color-grey-200: #d6d6ca;
+  --color-grey-300: #b9b9aa;
+  --color-grey-400: #989886;
+  --color-grey-500: #727263;
+  --color-grey-600: #55554b;
+  --color-grey-700: #3a3a33;
+  --color-grey-800: #23231f;
+  --color-grey-900: #151512;
 
   /* signal green for positive movement, expansion, CTAs */
   --color-signal: #16c172; /* fills + text on dark */
@@ -50,6 +48,11 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-signal);
+  color: var(--color-ink);
 }
 
 /* numerals align like a ledger wherever mono is used */
