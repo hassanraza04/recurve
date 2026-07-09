@@ -42,6 +42,7 @@
 html {
   background: var(--color-paper);
   color: var(--color-ink);
+  scroll-behavior: smooth;
 }
 
 body {
@@ -53,6 +54,17 @@ body {
 ::selection {
   background: var(--color-signal);
   color: var(--color-ink);
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--color-signal);
+  outline-offset: 2px;
+}
+
+h1,
+h2 {
+  text-wrap: balance;
 }
 
 /* numerals align like a ledger wherever mono is used */

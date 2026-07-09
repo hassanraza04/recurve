@@ -39,6 +39,34 @@ const views: { id: View; label: string }[] = [
   { id: "lineage", label: "Lineage" },
 ];
 
+const viewCopy: Record<View, { kicker: string; title: string; detail: string }> = {
+  overview: {
+    kicker: "Overview",
+    title: "Revenue health",
+    detail: "MRR, growth quality, account risk, and source detail in one place.",
+  },
+  movement: {
+    kicker: "Movement",
+    title: "MRR waterfall",
+    detail: "Track exactly how new, expansion, contraction, churn, and reactivation reconcile.",
+  },
+  cohorts: {
+    kicker: "Cohorts",
+    title: "Retention by signup month",
+    detail: "Inspect cohort decay month by month and see retained logo counts.",
+  },
+  "at-risk": {
+    kicker: "At-risk",
+    title: "Accounts to watch",
+    detail: "Prioritize customers using failed invoices, recent contraction, and MRR exposure.",
+  },
+  lineage: {
+    kicker: "Lineage",
+    title: "Metric sources",
+    detail: "Follow dashboard numbers back to raw Stripe-shaped rows and dbt marts.",
+  },
+};
+
 const metricSources: Record<MetricKey, { table: string; definition: string }> = {
   MRR: {
     table: "fct_mrr_monthly",
@@ -96,6 +124,7 @@ export function Dashboard({ metrics }: { metrics: DemoMetrics }) {
   const selectedCohortDetail = selectedCohort
     ? cohortCellDetail(selectedCohort.cohort, selectedCohort.ageMonth)
     : null;
+  const activeCopy = viewCopy[activeView];
 
   return (
     <main className="min-h-dvh bg-paper text-ink">
@@ -146,11 +175,10 @@ export function Dashboard({ metrics }: { metrics: DemoMetrics }) {
         <section className="min-w-0">
           <header className="sticky top-0 z-20 border-b border-grey-200 bg-paper/95 px-4 py-3 backdrop-blur sm:px-6 lg:px-8">
             <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
-              <div>
-                <p className="text-sm text-grey-500">Demo tenant dashboard</p>
-                <h1 className="text-2xl font-semibold text-ink sm:text-3xl">
-                  Know what changed, why it changed, and where to look next.
-                </h1>
+              <div className="max-w-3xl">
+                <p className="text-sm text-grey-500">{activeCopy.kicker}</p>
+                <h1 className="text-2xl font-semibold text-ink">{activeCopy.title}</h1>
+                <p className="mt-1 text-sm leading-6 text-grey-600">{activeCopy.detail}</p>
               </div>
               <div className="flex flex-wrap items-center gap-2">
                 <SegmentedControl
@@ -423,7 +451,7 @@ function CohortsView({
   setSelectedCohort: (value: { cohort: Cohort; ageMonth: number }) => void;
 }) {
   return (
-    <div className="grid gap-5 xl:grid-cols-[1fr_320px]">
+    <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_300px]">
       <Panel>
         <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div>
@@ -433,8 +461,8 @@ function CohortsView({
           <p className="text-sm text-grey-500">Trailing logo retention</p>
         </div>
         <div className="mt-6 overflow-x-auto">
-          <div className="min-w-[860px]">
-            <div className="grid grid-cols-[120px_repeat(12,1fr)] gap-2 font-mono text-xs text-grey-500">
+          <div className="min-w-[740px]">
+            <div className="grid grid-cols-[104px_repeat(12,minmax(38px,1fr))] gap-2 font-mono text-xs text-grey-500">
               <span>Cohort</span>
               {Array.from({ length: 12 }, (_, index) => (
                 <span className="text-center" key={index}>
@@ -444,7 +472,10 @@ function CohortsView({
             </div>
             <div className="mt-3 space-y-2">
               {cohorts.map((cohort) => (
-                <div className="grid grid-cols-[120px_repeat(12,1fr)] gap-2" key={cohort.cohort}>
+                <div
+                  className="grid grid-cols-[104px_repeat(12,minmax(38px,1fr))] gap-2"
+                  key={cohort.cohort}
+                >
                   <div className="text-sm text-grey-600">
                     {monthName(cohort.cohort)}
                     <span className="block font-mono text-xs text-grey-400">
@@ -460,7 +491,7 @@ function CohortsView({
                     return (
                       <button
                         className={[
-                          "h-10 rounded-lg border text-xs font-medium transition active:translate-y-px",
+                          "h-9 rounded-md border text-[11px] font-medium transition active:translate-y-px",
                           selected ? "border-ink" : "border-transparent hover:border-grey-400",
                         ].join(" ")}
                         key={index}
@@ -494,7 +525,7 @@ function CohortsView({
             </p>
           </>
         ) : (
-          <p className="mt-4 text-sm text-grey-600">Select a cohort cell to inspect it.</p>
+          <p className="mt-4 text-sm text-grey-600">No cohort cell selected.</p>
         )}
       </Panel>
     </div>
@@ -594,7 +625,7 @@ function RiskView({
             </div>
           </>
         ) : (
-          <p className="mt-4 text-sm text-grey-600">Select an account to inspect it.</p>
+          <p className="mt-4 text-sm text-grey-600">No account selected.</p>
         )}
       </Panel>
     </div>
@@ -739,32 +770,56 @@ function InsightCard({ insight }: { insight: ReturnType<typeof dashboardInsights
 }
 
 function TrendChart({ months }: { months: MovementMonth[] }) {
+  if (months.length === 0) {
+    return <div className="mt-6 h-72 rounded-lg border border-dashed border-grey-200" />;
+  }
+
   const values = months.map((point) => point.ending_mrr);
   const min = Math.min(...values);
-  const range = Math.max(1, Math.max(...values) - min);
+  const max = Math.max(...values);
+  const range = Math.max(1, max - min);
+  const midpoint = min + range / 2;
 
   return (
-    <div className="mt-8">
-      <div className="flex h-72 items-end gap-2 border-b border-grey-200">
-        {months.map((point) => {
-          const height = 22 + ((point.ending_mrr - min) / range) * 76;
-          const positive = point.net_new_mrr >= 0;
+    <div className="mt-6 grid gap-3 sm:grid-cols-[68px_1fr]">
+      <div className="hidden h-72 flex-col justify-between py-1 text-right font-mono text-[10px] text-grey-500 sm:flex">
+        <span>{compactMoney(max)}</span>
+        <span>{compactMoney(midpoint)}</span>
+        <span>{compactMoney(min)}</span>
+      </div>
+      <div className="relative h-72 overflow-hidden border-b border-grey-200">
+        <div className="absolute inset-x-0 top-1/3 border-t border-grey-100" />
+        <div className="absolute inset-x-0 top-2/3 border-t border-grey-100" />
+        <div
+          className="relative grid h-full items-end gap-2"
+          style={{ gridTemplateColumns: `repeat(${months.length}, minmax(38px, 1fr))` }}
+        >
+          {months.map((point) => {
+            const height = 20 + ((point.ending_mrr - min) / range) * 72;
+            const positive = point.net_new_mrr >= 0;
 
-          return (
-            <div className="flex h-full flex-1 flex-col justify-end gap-2" key={point.month}>
-              <div className="flex min-h-0 flex-1 items-end">
-                <div
-                  className={`w-full rounded-t-lg ${positive ? "bg-ink" : "bg-amber"}`}
-                  style={{ height: `${height}%` }}
-                  title={`${monthName(point.month)} ${money(point.ending_mrr)}`}
-                />
+            return (
+              <div className="grid h-full grid-rows-[18px_1fr_22px] gap-1" key={point.month}>
+                <span className="text-center font-mono text-[10px] text-grey-500">
+                  {months.length <= 6 ? compactMoney(point.ending_mrr) : ""}
+                </span>
+                <div className="flex min-h-0 items-end">
+                  <div
+                    className={[
+                      "mx-auto w-full max-w-20 rounded-t-md shadow-[inset_0_1px_0_rgba(251,251,246,0.18)] transition hover:opacity-85",
+                      positive ? "bg-ink" : "bg-amber",
+                    ].join(" ")}
+                    style={{ height: `${height}%` }}
+                    title={`${monthName(point.month)} ${money(point.ending_mrr)}`}
+                  />
+                </div>
+                <span className="pb-2 text-center font-mono text-[10px] text-grey-500">
+                  {monthName(point.month).slice(0, 3)}
+                </span>
               </div>
-              <span className="pb-2 text-center font-mono text-[10px] text-grey-500">
-                {monthName(point.month).slice(0, 3)}
-              </span>
-            </div>
-          );
-        })}
+            );
+          })}
+        </div>
       </div>
     </div>
   );
@@ -888,6 +943,15 @@ function cohortHeat(value = 0) {
 
   const alpha = 0.18 + value * 0.72;
   return `rgba(22, 193, 114, ${alpha})`;
+}
+
+function compactMoney(value: number) {
+  return new Intl.NumberFormat("en-US", {
+    currency: "USD",
+    maximumFractionDigits: 0,
+    notation: "compact",
+    style: "currency",
+  }).format(value);
 }
 
 function toneClass(tone: "good" | "warn" | "neutral") {
