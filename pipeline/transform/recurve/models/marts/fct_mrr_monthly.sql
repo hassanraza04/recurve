@@ -27,7 +27,9 @@ classified as (
         mrr - prev_mrr as mrr_delta,
         case
             when prev_mrr = 0 and mrr > 0 and coalesce(prior_active_months, 0) = 0 then 'new'
-            when prev_mrr = 0 and mrr > 0 and coalesce(prior_active_months, 0) > 0 then 'reactivation'
+            when
+                prev_mrr = 0 and mrr > 0 and coalesce(prior_active_months, 0) > 0
+                then 'reactivation'
             when mrr > prev_mrr then 'expansion'
             when mrr < prev_mrr and mrr > 0 then 'contraction'
             when mrr = 0 and prev_mrr > 0 then 'churn'
@@ -41,8 +43,8 @@ select
     customer_key,
     month_date_key,
     month_date,
-    greatest(mrr, 0) as mrr,
     movement_type,
-    greatest(prev_mrr, 0) as prev_mrr,
-    mrr_delta
+    mrr_delta,
+    greatest(mrr, 0) as mrr,
+    greatest(prev_mrr, 0) as prev_mrr
 from classified

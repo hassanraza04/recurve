@@ -39,6 +39,7 @@ dev = [
   "sqlfluff>=3.1",
   "pytest>=8.2",
   "pre-commit>=3.7",
+  "sqlfluff-templater-dbt>=4.2.2",
 ]
 
 # monorepo root: install dependencies into a shared .venv but don't build
