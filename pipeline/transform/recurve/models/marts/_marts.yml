@@ -1,0 +1,64 @@
+version: 2
+
+models:
+  - name: dim_customer
+    columns:
+      - name: tenant_id
+        tests: [not_null]
+      - name: customer_key
+        tests: [not_null]
+      - name: company
+        tests: [not_null]
+
+  - name: dim_plan
+    columns:
+      - name: tenant_id
+        tests: [not_null]
+      - name: plan_key
+        tests: [not_null]
+      - name: unit_amount
+        tests: [not_null]
+
+  - name: dim_date
+    columns:
+      - name: date_key
+        tests: [not_null, unique]
+      - name: date
+        tests: [not_null]
+
+  - name: fct_mrr_monthly
+    columns:
+      - name: tenant_id
+        tests: [not_null]
+      - name: customer_key
+        tests: [not_null]
+      - name: month_date_key
+        tests: [not_null]
+      - name: movement_type
+        tests:
+          - accepted_values:
+              arguments:
+                values: ["new", "expansion", "contraction", "churn", "reactivation", "flat"]
+
+  - name: fct_invoice
+    columns:
+      - name: tenant_id
+        tests: [not_null]
+      - name: invoice_key
+        tests: [not_null]
+      - name: customer_key
+        tests: [not_null]
+
+  - name: mart_risk_scores
+    columns:
+      - name: tenant_id
+        tests: [not_null]
+      - name: customer_key
+        tests: [not_null]
+      - name: risk_score
+        tests: [not_null]
+      - name: risk_band
+        tests:
+          - accepted_values:
+              arguments:
+                values: ["high", "medium", "low"]

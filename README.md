@@ -2,87 +2,97 @@
 
 **Know your recurring revenue cold.**
 
-Recurve connects to a subscription business's Stripe account and turns raw
-billing events into the metrics leadership actually runs on — MRR/ARR, the
-MRR-movement waterfall, cohort retention, net revenue retention — plus a model
-that flags the accounts about to churn. It's **multi-tenant**: many companies'
-billing in one warehouse, with isolation guaranteed at the query layer.
+Recurve is a portfolio-grade SaaS analytics demo for subscription revenue. It
+turns Stripe-shaped billing data into MRR, ARR, movement waterfalls, cohort
+retention, NRR, and explainable account risk.
 
-It answers four questions with conviction, and every number is auditable back to
-the rows:
-
-> How much recurring revenue do we have? Is it growing? Where is it leaking?
-> Who's about to leave?
-
----
+The public demo is read-only and uses deterministic synthetic data. The local
+path proves the data engineering flow with DuckDB, dbt, FastAPI, and Next.js.
 
 ## Status
 
-🚧 **Scaffold.** The environment, repo structure, and reproducible local stack
-are in place. Feature work follows the phased plan below.
+- [x] P0: repo, design tokens, environment, reproducible stack, CI
+- [x] P1: deterministic demo seeder with two tenants
+- [x] P2: dbt staging, marts, and quality tests
+- [x] P3: read-only FastAPI metrics API
+- [x] P4: revenue core dashboard
+- [x] P5: explainable risk score heuristic
+- [x] P6: free hosted demo plan and reviewer docs
+- [ ] P7: deploy, screenshots, and final audit
 
-- [x] **P0** — repo, design tokens, environment, reproducible stack, CI
-- [ ] **P1** — multi-tenant dlt ingest + demo seeder + control-plane DB
-- [ ] **P2** — dbt models, SCD2, tenant isolation, ≥20 tests
-- [ ] **P3** — Dagster fan-out, FastAPI metrics, self-serve onboarding
-- [ ] **P4** — the four dashboard screens
-- [ ] **P5** — churn model + "Recurve's read"
-- [ ] **P6** — marketing site, one-click demo, SEO
-- [ ] **P7** — full audit, deploy, ship
+## Product Shape
+
+- Public hosted demo with no login.
+- Hosted FastAPI backend serves static read-only demo metrics.
+- Local mode writes raw demo data to DuckDB and builds marts with dbt.
+- Stripe test-mode ingest is optional future work.
+- Live Stripe keys are not supported in this version.
 
 ## Architecture
 
-See [docs/architecture.md](docs/architecture.md) for the full picture and
-[docs/data_model.md](docs/data_model.md) for the dimensional model.
+See [docs/architecture.md](docs/architecture.md), [docs/data_model.md](docs/data_model.md),
+and [docs/metrics.md](docs/metrics.md).
 
+```text
+Next.js dashboard
+  calls
+FastAPI read-only metrics API
+  reads from static JSON for hosted demo
+  reads from DuckDB marts for local proof
+  backed by
+Deterministic raw Stripe-shaped data
+  transformed by
+dbt staging, intermediate models, and marts
 ```
-Next.js (web)  →  FastAPI (data API)  →  dlt → dbt → churn model
-                                          orchestrated by Dagster (partition = tenant)
-Warehouse: DuckDB (local) / BigQuery (live, Row Access Policies)
-Control plane: Postgres (tenants, encrypted connections, users↔tenant)
-```
 
-## Local development
+## Local Development
 
-Requires [uv](https://docs.astral.sh/uv/), Node 20+, and a Docker runtime
-(Docker Desktop or Colima).
+Requires uv, Node, npm, and Docker if you want Postgres.
 
 ```bash
-# 1. Python environment (pinned to 3.12, isolated)
 uv sync
-
-# 2. Control-plane Postgres (creates the schema from infra/postgres/init.sql)
-docker compose up -d --wait postgres
-
-# 3. Data API
-uv run uvicorn services.api.app.main:app --reload --port 8000
-#    → http://localhost:8000/health  and docs at /docs
-
-# 4. Web app
-cd web && npm install && npm run dev
-#    → http://localhost:3000
-
-# Checks
-uv run ruff check . && uv run pytest -q     # python
-cd web && npm run lint && npm run build      # web
+uv run python -m pipeline.ingest.seed_billing --warehouse data/local/recurve.duckdb
+uv run dbt deps --project-dir pipeline/transform/recurve
+uv run dbt build --project-dir pipeline/transform/recurve --profiles-dir pipeline/transform/recurve
+RECURVE_METRICS_MODE=duckdb uv run uvicorn services.api.app.main:app --reload --port 8000
 ```
 
-Copy `.env.example` to `.env` (root) and `web/.env.local` (web), and fill in the
-blanks as each integration comes online.
+In another terminal:
 
-## Repo layout
+```bash
+cd web
+npm install
+npm run dev
+```
 
-| Path                       | What                                         |
-| -------------------------- | -------------------------------------------- |
-| `web/`                     | Next.js app — marketing + dashboard          |
-| `services/api/`            | FastAPI data API                             |
-| `pipeline/ingest/`         | dlt — Stripe → raw, per tenant               |
-| `pipeline/transform/`      | dbt — staging → intermediate → marts         |
-| `pipeline/orchestration/`  | Dagster — tenant-partitioned assets          |
-| `pipeline/ml/`             | scikit-learn churn model                     |
-| `infra/postgres/`          | control-plane schema                         |
-| `docs/`                    | architecture, data model, brand              |
+The hosted-demo JSON can be regenerated with:
 
----
+```bash
+uv run python -m pipeline.ingest.seed_billing --export-json services/api/app/static/demo_metrics.json
+cp services/api/app/static/demo_metrics.json web/src/data/demo_metrics.json
+```
+
+## Checks
+
+```bash
+uv run ruff check .
+uv run ruff format --check .
+uv run pytest -q
+uv run dbt parse --project-dir pipeline/transform/recurve --profiles-dir pipeline/transform/recurve
+cd web && npm run lint && npm run build
+```
+
+## Repo Layout
+
+| Path | What |
+| --- | --- |
+| `web/` | Next.js dashboard and hosted fallback data |
+| `services/api/` | FastAPI read-only metrics API |
+| `pipeline/ingest/` | deterministic Stripe-shaped demo data |
+| `pipeline/transform/` | dbt staging, intermediate models, marts, and tests |
+| `pipeline/orchestration/` | Dagster local demo pipeline |
+| `pipeline/ml/` | deferred trained ML notes |
+| `infra/postgres/` | control-plane schema for future auth and connect work |
+| `docs/` | architecture, data model, metrics, deployment, and review guide |
 
 Built by Hassan Raza.

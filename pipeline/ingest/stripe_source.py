@@ -1,9 +1,8 @@
-"""Stripe -> raw warehouse, via dlt. One tenant per run.
+"""Future Stripe to raw warehouse ingest via dlt. One tenant per run.
 
-Scaffold only. The resources below name what we pull and how it's keyed; the
-actual extraction (Stripe test-mode API, pagination, incremental cursors) is
-built in P1. Two invariants are load-bearing and called out now so they don't
-get lost later:
+The resources below name what a future test-mode Stripe ingest should pull and
+how it should be keyed. The hosted demo does not accept Stripe secrets.
+Two invariants are load-bearing:
 
   1. tenant_id is stamped on EVERY row, by us, before it lands. The warehouse is
      multi-tenant; a row without a tenant is a bug a dbt test will catch.
@@ -29,17 +28,17 @@ STRIPE_RESOURCES = (
 def stripe_source(tenant_id: str, restricted_key: str):
     """Yield one dlt resource per Stripe object, each stamped with tenant_id.
 
-    TODO(P1): pull from Stripe test mode with the tenant's restricted key,
+    TODO: pull from Stripe test mode with the tenant's restricted key,
     page through results, add incremental cursors on `created`, and merge on
     (tenant_id, id).
     """
-    raise NotImplementedError("stripe extraction lands in P1")
+    raise NotImplementedError("Stripe test-mode extraction is future work")
 
 
 def run_ingest(tenant_id: str, restricted_key: str, destination: str = "duckdb") -> None:
     """Entry point the API/Dagster will call to ingest one tenant.
 
-    TODO(P1): build the dlt pipeline, set the destination (duckdb local /
-    bigquery live), run the source, and record the run in ingest_runs.
+    TODO: build the dlt pipeline, set the destination, run the source, and
+    record the run in ingest_runs.
     """
-    raise NotImplementedError("ingest runner lands in P1")
+    raise NotImplementedError("Stripe test-mode ingest is future work")

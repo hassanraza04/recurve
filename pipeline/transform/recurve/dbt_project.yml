@@ -21,7 +21,7 @@ models:
     # the hard part: subscriptions -> monthly periods -> MRR movement type
     intermediate:
       +materialized: ephemeral
-    # the §7 schema everything else reads from
+    # the mart schema everything else reads from
     marts:
       +materialized: table
       +schema: marts
