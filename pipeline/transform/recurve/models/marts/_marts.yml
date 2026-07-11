@@ -16,6 +16,10 @@ models:
         tests: [not_null]
       - name: plan_key
         tests: [not_null]
+      - name: plan_name
+        tests: [not_null]
+      - name: billing_interval
+        tests: [not_null]
       - name: unit_amount
         tests: [not_null]
 
@@ -23,7 +27,9 @@ models:
     columns:
       - name: date_key
         tests: [not_null, unique]
-      - name: date
+      - name: date_day
+        tests: [not_null]
+      - name: month_start
         tests: [not_null]
 
   - name: fct_mrr_monthly

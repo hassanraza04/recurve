@@ -6,10 +6,11 @@ select
     metadata_segment as plan_tier,
     created_date as signup_date,
     country,
-    exists (
+    exists(
         select 1
         from {{ ref('int_customer_month_mrr') }} as mrr
-        where mrr.tenant_id = customers.tenant_id
+        where
+            mrr.tenant_id = customers.tenant_id
             and mrr.customer_id = customers.customer_id
             and mrr.month_date = date '2026-06-01'
             and mrr.mrr > 0
