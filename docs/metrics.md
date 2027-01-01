@@ -1,36 +1,45 @@
-# Metric Contract
+# Metrics
 
-Recurve uses deterministic demo data for the public portfolio demo. The same raw
-tables can be written into DuckDB and transformed by dbt for local review.
+| Metric | Meaning |
+| --- | --- |
+| MRR | What active subscriptions are worth per month, at the end of the month |
+| ARR | MRR × 12 |
+| New | MRR from customers paying for the first time |
+| Expansion | Extra MRR from customers who already paid last month |
+| Reactivation | MRR from customers who had left and came back |
+| Contraction | MRR lost from customers who stayed |
+| Churn | MRR lost from customers who left |
+| Net revenue retention | Today's MRR from customers who paid 12 months ago ÷ their MRR then |
+| Gross revenue retention | The same, but no customer counts for more than they paid then |
+| Customer churn | Customers who left in the month ÷ customers at its start |
 
-## Core Metrics
+## How an invoice line becomes MRR
 
-- MRR: end-of-month active recurring revenue.
-- ARR: MRR multiplied by 12.
-- Net New MRR: new plus expansion minus contraction minus churn plus reactivation.
-- Logo Churn: churned logos divided by active logos at the start of the month.
-- GRR: retained revenue from the prior month divided by prior month revenue.
-- NRR: retained plus expanded revenue from the prior month divided by prior month revenue.
-- ARPA: MRR divided by active customers.
+- A regular line is its amount after discounts, divided by the months it covers.
+  A yearly plan counts as a twelfth of its price each month.
+- A proration bills part of a period, so its value comes from the list price,
+  the quantity and the discount.
+- When a subscription item has several lines, the latest one counts.
+- Void invoices, usage-based prices, one-off items and trials don't count.
+- An unpaid invoice still counts. MRR stops when the subscription ends.
 
-## Movement Types
+## Risk score
 
-- New: a customer has MRR for the first time.
-- Expansion: a customer has more MRR than the prior month.
-- Contraction: a customer has less MRR than the prior month, but remains active.
-- Churn: a customer had MRR last month and has zero MRR this month.
-- Reactivation: a customer had churned before and now has MRR again.
-- Flat: no movement.
+The score adds up warning signs, to a maximum of 100. It is a set of rules, not
+a prediction. 50 or more is high risk, and 25 or more is medium.
 
-## Risk Score
+| Sign | Points |
+| --- | --- |
+| Set to cancel | 60 |
+| Unpaid invoice in the last 90 days | 35 for one, 50 for more |
+| Moved to a cheaper plan in the last 3 months | 25 |
+| Paid an invoice late in the last 180 days | 15 |
 
-Risk score is an explainable 0 to 100 heuristic in v1. It is not trained ML.
+## Known limits of the Stripe import
 
-Inputs:
-
-- Failed invoices in the last four months.
-- Recent contraction.
-- Large account size.
-- Watchlist baseline for otherwise active accounts.
-
-The dashboard shows reason codes with each account so the score is auditable.
+- It reports one currency at a time.
+- An upgrade shows up when Stripe invoices it. If the proration waits for the
+  next invoice, so does the change in MRR.
+- Prorations on tiered prices aren't counted. The import lists the prices.
+- If the account has test clocks, the numbers run up to the furthest clock.
+  Subscriptions without a clock can then look as if they ended.

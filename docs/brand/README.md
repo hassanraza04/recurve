@@ -1,11 +1,10 @@
 # Brand
 
-Recurve's identity is a precision instrument. Editorial fintech, with a quiet
-financial terminal feel.
-
-- Palette: near-black ink `#0B0B0C`, warm paper `#FAFAF7`, signal green
-  `#16C172`, muted amber `#E0A458`, and warm greys.
-- Type: Geist for UI, Geist Mono for numerals, Fraunces for editorial headings.
-- Shape: tight borders, small radii, tabular numbers, and restrained color.
-
-The dashboard in `web/src/app/page.tsx` is the current brand expression.
+- Color: ink `#0B0B0C` on paper `#FAFAF7`. Green `#0A7A46` for revenue gained
+  and links, amber `#D98F2B` for revenue lost. The bright green `#16C172` is
+  for the logo and focus outlines. The green and amber pair stays apart for
+  color-blind readers, and charts also label their amounts.
+- Type: Familjen Grotesk for everything. Its figures all have the same width,
+  so columns of numbers line up.
+- Headings state the result ("MRR grew 73% in 12 months"), not the topic.
+- Color tokens are at the top of `web/src/app/globals.css`.
