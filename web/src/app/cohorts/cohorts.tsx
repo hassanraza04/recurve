@@ -108,8 +108,9 @@ function CohortsView({ currency, cohorts, range, onRange }: Props & RangeProps) 
 
 function Cell({ value, detail }: { value: number | null; detail?: string }) {
   if (value === null) return <td />;
-  // Most retention sits between 50% and 100%, so the color scale covers that span.
-  const strength = Math.min(1, Math.max(0, (value - 0.5) / 0.5));
+  // Most retention sits between 50% and 100%, so the color scale covers that span
+  // and changes fastest near the top.
+  const strength = Math.min(1, Math.max(0, (value - 0.5) / 0.5)) ** 2;
   return (
     <td
       className="cell"
