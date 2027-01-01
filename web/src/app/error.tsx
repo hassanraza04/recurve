@@ -1,16 +1,16 @@
 "use client";
 
-export default function Error() {
+export default function ErrorPage({ reset }: { reset: () => void }) {
   return (
-    <main className="flex min-h-dvh items-center bg-paper px-5 py-8 text-ink sm:px-8">
-      <div className="mx-auto max-w-xl">
-        <p className="font-mono text-xs uppercase text-amber-ink">Error</p>
-        <h1 className="mt-4 font-serif text-4xl leading-tight">Dashboard data did not load.</h1>
-        <p className="mt-4 leading-7 text-grey-600">
-          Refresh the page or check the API URL. The hosted build also includes bundled demo
-          data as a fallback.
-        </p>
-      </div>
-    </main>
+    <div className="page-head">
+      <h1>The numbers didn’t load</h1>
+      <p>
+        Check that the API is running with <code>uv run recurve serve</code> and that this account
+        has been imported.
+      </p>
+      <button className="more" onClick={reset} type="button">
+        Try again
+      </button>
+    </div>
   );
 }
