@@ -1,0 +1,7 @@
+recurve:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: "{{ env_var('RECURVE_WAREHOUSE') }}"
+      threads: 4

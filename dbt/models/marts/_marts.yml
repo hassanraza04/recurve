@@ -1,0 +1,58 @@
+version: 2
+
+models:
+  - name: fct_customer_mrr
+    description: MRR per customer per month, and how it changed.
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [account_id, customer_id, month]
+    columns:
+      - name: mrr
+        data_tests: [not_null]
+      - name: movement
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [new, expansion, reactivation, contraction, churn, none]
+
+  - name: fct_monthly_revenue
+    description: One row per month. Every company-level number on the dashboard.
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [account_id, month]
+
+  - name: fct_cohort_retention
+    description: How much of each starting group is left, by customers and by revenue.
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [account_id, cohort_month, months_since_start]
+
+  - name: fct_risk_signals
+    description: The reasons behind each risk score.
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [account_id, customer_id, signal]
+
+  - name: dim_customers
+    description: Every customer who has paid, with today's plan, MRR and risk.
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [account_id, customer_id]
+    columns:
+      - name: risk_band
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [high, medium, low, none, churned]
+
+  - name: fct_invoices
+    description: Issued invoices with something to pay.
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [account_id, invoice_id]

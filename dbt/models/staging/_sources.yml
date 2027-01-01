@@ -1,0 +1,13 @@
+version: 2
+
+sources:
+  - name: raw
+    description: Billing data as Stripe sends it. Amounts are in the currency's smallest unit.
+    schema: raw
+    tables:
+      - name: accounts
+      - name: customers
+      - name: prices
+      - name: subscriptions
+      - name: invoices
+      - name: invoice_lines

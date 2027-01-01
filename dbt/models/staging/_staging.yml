@@ -1,0 +1,38 @@
+version: 2
+
+models:
+  - name: stg_accounts
+    columns:
+      - name: account_id
+        data_tests: [not_null, unique]
+  - name: stg_customers
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [account_id, customer_id]
+  - name: stg_prices
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [account_id, price_id]
+  - name: stg_subscriptions
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [account_id, subscription_id]
+  - name: stg_invoices
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [account_id, invoice_id]
+    columns:
+      - name: status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [draft, open, paid, uncollectible, void]
+  - name: stg_invoice_lines
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [account_id, invoice_line_id]
